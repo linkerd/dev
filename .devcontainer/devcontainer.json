@@ -1,6 +1,6 @@
 {
     "name": "linkerd-dev",
-    "image": "ghcr.io/linkerd/dev:v56",
+    "image": "ghcr.io/linkerd/dev:v57",
     "customizations": {
         "vscode": {
             "extensions": [
