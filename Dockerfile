@@ -471,20 +471,26 @@ RUN --mount=type=cache,from=apt-llvm,source=/etc/apt,target=/etc/apt,sharing=loc
 ENV CC=clang-19 \
     CXX=clang++-19
 
-# Install docker-compose since it breaks in the docker-debian script on arm64
+# Install docker-compose since it breaks in the docker-debian script on arm64.
+# Recommends are skipped because they pull in Debian's docker.io, and the
+# feature script below installs nothing (no CLI, no buildx) once it finds an
+# existing `docker` binary.
 RUN --mount=type=cache,from=apt-base,source=/etc/apt,target=/etc/apt,sharing=locked \
     --mount=type=cache,from=apt-base,source=/var/cache/apt,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,from=apt-base,source=/var/lib/apt,target=/var/lib/apt,sharing=locked \
-    DEBIAN_FRONTEND=noninteractive apt-get install -y docker-compose
+    DEBIAN_FRONTEND=noninteractive apt-get update && apt-get install -y --no-install-recommends docker-compose
 
 # devcontainers/features: install docker do not use moby (not supported on trixie)
-# A distinct cache is used because the script adds an apt repo that we don't
-# want to pull in for other layers.
-RUN --mount=type=cache,from=apt-base,source=/etc/apt,target=/etc/apt,sharing=locked \
-    --mount=type=cache,from=apt-base,source=/var/cache/apt,target=/var/cache/apt,sharing=locked \
-    --mount=type=cache,from=apt-base,source=/var/lib/apt,target=/var/lib/apt,sharing=locked \
+# INSTALLDOCKERBUILDX adds the docker-buildx-plugin package alongside the CLI.
+# Distinct cache ids are used because the script adds an apt repo that we don't
+# want to pull in for other layers, and it deletes the apt lists when it is done.
+RUN --mount=type=cache,id=docker-etc-apt,from=apt-base,source=/etc/apt,target=/etc/apt,sharing=locked \
+    --mount=type=cache,id=docker-var-cache-apt,from=apt-base,source=/var/cache/apt,target=/var/cache/apt,sharing=locked \
+    --mount=type=cache,id=docker-var-lib-apt,from=apt-base,source=/var/lib/apt,target=/var/lib/apt,sharing=locked \
     --mount=type=bind,from=docker-outside-of-docker,source=/feature,target=/tmp/docker-outside-of-docker,rw \
-    cd /tmp/docker-outside-of-docker && MOBY=false bash ./install.sh
+    cd /tmp/docker-outside-of-docker && MOBY=false INSTALLDOCKERBUILDX=true bash ./install.sh
+# Fail the build if the feature stops shipping the buildx plugin.
+RUN docker buildx version
 ENV DOCKER_BUILDKIT=1
 
 ARG MARKDOWNLINT_VERSION=0.22.1

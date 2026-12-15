@@ -1,23 +1,23 @@
 {
   "name": "docker.io/rancher/k3s",
   "channels": {
-    "stable": "v1.37.2-k3s1",
-    "latest": "v1.37.2-k3s1",
+    "stable": "v1.37.3-k3s1",
+    "latest": "v1.37.3-k3s1",
     "v1.31": "v1.31.14-k3s1",
     "v1.32": "v1.32.13-k3s1",
     "v1.33": "v1.33.13-k3s2",
     "v1.34": "v1.34.13-k3s1",
-    "v1.35": "v1.35.10-k3s1",
-    "v1.36": "v1.36.6-k3s1",
-    "v1.37": "v1.37.2-k3s1"
+    "v1.35": "v1.35.11-k3s1",
+    "v1.36": "v1.36.7-k3s1",
+    "v1.37": "v1.37.3-k3s1"
   },
   "digests": {
     "v1.31.14-k3s1": "sha256:6c33f6a8ff6dd6ae63428d5c8e331e059a4111d5ec3f5beaa9df6c50ba6b7ce8",
     "v1.32.13-k3s1": "sha256:7534b63e02277917f77c584ed5532b31562c760d6bb8fe88059002e9bdeee033",
     "v1.33.13-k3s2": "sha256:ada5ff2e138120efe877f76d514dedda65b304122112b982eab532732c028c89",
     "v1.34.13-k3s1": "sha256:fb940fd33b04fe6894e5c09ca1d976e25a5eb378e2ee49144401d660dd1d306f",
-    "v1.35.10-k3s1": "sha256:8262ca99a558dca0c0437443421986480b2359f9118f2371359f88a41514522f",
-    "v1.36.6-k3s1": "sha256:88d3fac10eb4a429d3c5275f4868fe4b13620f6bbca5bdb5dca0627ac76ae2a0",
-    "v1.37.2-k3s1": "sha256:21ea6e0fac4e3930c2ce8aa40ddd41a8b18cb3e9a0222c030dc005e7e88c4332"
+    "v1.35.11-k3s1": "sha256:3bbeca94f0c61095d6426f42985d54f0d287bdacb24234041df12533a2ce133e",
+    "v1.36.7-k3s1": "sha256:554a006738a9a290295ac4bcd3c14ec850e75da3bec7b112da4131d5f9ab202f",
+    "v1.37.3-k3s1": "sha256:80bfd663457d6bab8f12c97a6023bd681ceca2a3e9de8279e995665a33a2b956"
   }
 }
