@@ -1,11 +1,25 @@
+# Dependabot runs on Mondays and Thursdays. Updates are grouped per ecosystem to
+# reduce the number of individual PRs.
 version: 2
 updates:
   - package-ecosystem: "docker"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "cron"
+      cronjob: "0 3 * * 1,4"
+      timezone: "Etc/UTC"
+    groups:
+      docker:
+        patterns:
+          - "*"
 
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "cron"
+      cronjob: "0 3 * * 1,4"
+      timezone: "Etc/UTC"
+    groups:
+      actions:
+        patterns:
+          - "*"
