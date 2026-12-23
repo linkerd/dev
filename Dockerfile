@@ -5,8 +5,8 @@
 ##
 
 
-ARG GO_TAG=1.26.10
-ARG RUST_TAG=1.90.0
+ARG GO_TAG=1.27.5
+ARG RUST_TAG=1.100.1
 ARG DEBIAN_RELEASE=bookworm
 
 # These layers include Debian apt caches, so layers that extend `apt-base`
